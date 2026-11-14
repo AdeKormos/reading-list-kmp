@@ -14,3 +14,4 @@ Short entries, newest last. Each says what was decided and why.
 ## Before production (not doing this week)
 
 - Caching: none for now. If added, use Spring's `@Cacheable` or a thread-safe structure, and plan for stale data. A plain `mutableMapOf` in a singleton bean is not thread-safe.
+- Duplicate creates on retry: `POST /books` isn't idempotent, so a mobile retry after a lost response creates a second book. Production fix: an `Idempotency-Key` header (one UUID per user action, stored server-side with the response), or client-generated UUIDs with `PUT` for offline-first.
