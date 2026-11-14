@@ -5,5 +5,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class BookPage(
     val items: List<Book>,
-    val nextCursor: Long?
+    val nextCursor: Long? = null
 )
