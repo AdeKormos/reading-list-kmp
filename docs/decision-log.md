@@ -12,6 +12,13 @@ Short entries, newest last. Each says what was decided and why.
 - **`BookStatus` is shared between the API and the database; `Book` and `BookEntity` are not.** Entity and DTO differ in shape, mutability and framework annotations, so they stay separate. A plain enum is a value, so duplicating it adds mapping code for no gain now. Rule: only add constants, never rename them, because the database stores their names.
 - **Validation rules live in `core` (`CreateBookRequest.validate()`), not in Bean Validation annotations.** `@NotBlank`/`@Size` are JVM-only and the request class is compiled for iOS too. Sharing the rules lets the apps show the same errors before sending a request. The server still validates every request: client checks are for user experience, never for trust.
 
+## Sat 14 - Sun 15 Nov 2026
+
+- **One HTTP engine per platform, chosen by dependency.** `sharedLogic` uses Ktor with OkHttp on Android and Darwin (`NSURLSession`) on iOS. Each platform has exactly one engine on its classpath, so `HttpClient { }` picks it automatically and all client code stays in `commonMain`, with no `expect`/`actual`.
+- **The repository returns a `BookResult` instead of throwing.** If an exception escapes a Kotlin function called from Swift, the app crashes unless the exception is declared with `@Throws`. A sealed result (`Success`, `Invalid(fields)`, `Failure`) keeps Swift safe and gives the UI one value to render. The cost: Swift sees a class hierarchy, not an enum, so a `switch` on iOS needs a `default` and isn't exhaustive. SKIE would fix that; not added for one screen.
+- **The repository validates locally before calling the server** with the same `validate()` from `core`. Invalid input never costs a network call; the server still validates every request.
+- **The server integration test is `@Ignore`d.** It calls the real server on `localhost:8080`, so it fails whenever the server isn't running. It stays in the repo as a documented manual check; a unit test of the error mapping would use Ktor's `MockEngine`.
+
 ## Before production (not doing this week)
 
 - Caching: none for now. If added, use Spring's `@Cacheable` or a thread-safe structure, and plan for stale data. A plain `mutableMapOf` in a singleton bean is not thread-safe.
