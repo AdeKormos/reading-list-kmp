@@ -32,7 +32,16 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":core"))
-            // put your Multiplatform dependencies here
+            implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.contentNegotiation)
+            implementation(libs.ktor.serialization.kotlinxJson)
+        }
+        // Each platform gets its own HTTP engine: OkHttp on Android, NSURLSession (Darwin) on iOS.
+        androidMain.dependencies {
+            implementation(libs.ktor.client.okhttp)
+        }
+        iosMain.dependencies {
+            implementation(libs.ktor.client.darwin)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
