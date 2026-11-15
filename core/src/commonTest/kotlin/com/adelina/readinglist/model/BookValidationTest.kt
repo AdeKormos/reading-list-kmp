@@ -32,7 +32,7 @@ class BookValidationTest {
     }
 
     @Test
-    fun `every invalid field is reported, not just the first`() {
+    fun `every invalid field is reported not just the first`() {
         val request = CreateBookRequest(title = " ", author = " ")
 
         assertEquals(setOf("title", "author"), request.validate().keys)
