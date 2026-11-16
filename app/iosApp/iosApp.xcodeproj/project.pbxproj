@@ -8,17 +8,19 @@
 
 /* Begin PBXBuildFile section */
 		701839DE30AB53FB00EC3F61 /* iosAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701839DD30AB53FB00EC3F61 /* iosAppApp.swift */; };
-		701839E030AB53FB00EC3F61 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701839DF30AB53FB00EC3F61 /* ContentView.swift */; };
 		701839E230AB53FD00EC3F61 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 701839E130AB53FD00EC3F61 /* Assets.xcassets */; };
 		701839E530AB53FD00EC3F61 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 701839E430AB53FD00EC3F61 /* Preview Assets.xcassets */; };
+		701839ED30AB5B2000EC3F61 /* BookListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701839EC30AB5B2000EC3F61 /* BookListViewModel.swift */; };
+		701839EF30AB70AC00EC3F61 /* BookListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701839EE30AB70AC00EC3F61 /* BookListView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		701839DA30AB53FB00EC3F61 /* iosApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iosApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		701839DD30AB53FB00EC3F61 /* iosAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iosAppApp.swift; sourceTree = "<group>"; };
-		701839DF30AB53FB00EC3F61 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		701839E130AB53FD00EC3F61 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		701839E430AB53FD00EC3F61 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		701839EC30AB5B2000EC3F61 /* BookListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookListViewModel.swift; sourceTree = "<group>"; };
+		701839EE30AB70AC00EC3F61 /* BookListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookListView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,9 +54,10 @@
 			isa = PBXGroup;
 			children = (
 				701839DD30AB53FB00EC3F61 /* iosAppApp.swift */,
-				701839DF30AB53FB00EC3F61 /* ContentView.swift */,
 				701839E130AB53FD00EC3F61 /* Assets.xcassets */,
 				701839E330AB53FD00EC3F61 /* Preview Content */,
+				701839EC30AB5B2000EC3F61 /* BookListViewModel.swift */,
+				701839EE30AB70AC00EC3F61 /* BookListView.swift */,
 			);
 			path = iosApp;
 			sourceTree = "<group>";
@@ -160,8 +163,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				701839E030AB53FB00EC3F61 /* ContentView.swift in Sources */,
 				701839DE30AB53FB00EC3F61 /* iosAppApp.swift in Sources */,
+				701839ED30AB5B2000EC3F61 /* BookListViewModel.swift in Sources */,
+				701839EF30AB70AC00EC3F61 /* BookListView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -19,6 +19,14 @@ Short entries, newest last. Each says what was decided and why.
 - **The repository validates locally before calling the server** with the same `validate()` from `core`. Invalid input never costs a network call; the server still validates every request.
 - **The server integration test is `@Ignore`d.** It calls the real server on `localhost:8080`, so it fails whenever the server isn't running. It stays in the repo as a documented manual check; a unit test of the error mapping would use Ktor's `MockEngine`.
 
+## Mon 16 Nov 2026
+
+- **The iOS project was recreated in Xcode 15.2 instead of upgrading macOS and Xcode.** The generated project used the Xcode 16 file format, which Xcode 15.2 cannot open, and Xcode 16 needs a newer macOS. A new SwiftUI project targets iOS 17.0, the newest runtime this Xcode can simulate, which also allows `@Observable`. A project created in Xcode 15 opens in newer Xcode versions, so upgrading later needs no rework.
+- **Xcode builds the Kotlin framework through a Run Script phase.** The phase calls `./gradlew :app:sharedLogic:embedAndSignAppleFrameworkForXcode`, runs before Compile Sources, and needs user script sandboxing turned off so Gradle can write into Xcode's build folder. Gradle's own up-to-date checks keep repeat builds fast, so the phase runs on every build instead of declaring outputs.
+- **The iOS view model converts `BookResult` into a Swift enum at the boundary.** Swift sees Kotlin's sealed `BookResult` as a protocol plus classes, so a `switch` on it needs a `default`. Converting it once into a Swift enum (`loading`, `loaded`, `failed`) gives the SwiftUI view an exhaustive `switch` and keeps Kotlin interop details out of the UI.
+- **The app struct builds the object graph by hand:** HTTP client → `BookApi` → `BookRepository` → view model, in one static factory. No dependency injection framework on iOS for one screen.
+- **The simulator reaches the server at `http://localhost:8080` without an App Transport Security exception,** because iOS exempts `localhost` from the HTTPS requirement. A physical device would need the Mac's LAN IP and an ATS exception. Production would use HTTPS and a base URL from build configuration.
+
 ## Before production (not doing this week)
 
 - Caching: none for now. If added, use Spring's `@Cacheable` or a thread-safe structure, and plan for stale data. A plain `mutableMapOf` in a singleton bean is not thread-safe.
