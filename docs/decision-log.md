@@ -27,6 +27,14 @@ Short entries, newest last. Each says what was decided and why.
 - **The app struct builds the object graph by hand:** HTTP client → `BookApi` → `BookRepository` → view model, in one static factory. No dependency injection framework on iOS for one screen.
 - **The simulator reaches the server at `http://localhost:8080` without an App Transport Security exception,** because iOS exempts `localhost` from the HTTPS requirement. A physical device would need the Mac's LAN IP and an ATS exception. Production would use HTTPS and a base URL from build configuration.
 
+## Tue 17 Nov 2026
+
+- **Apps get the repository from a shared factory; Ktor stays internal to `sharedLogic`.** Exposing `HttpClient` in public signatures leaked Ktor into the Android compile classpath. `createBookRepository(baseUrl)` gives both apps one entry point, so the HTTP library can change without touching either app. The iOS framework exports `core` explicitly so the models stay visible to Swift.
+- **The Android app uses a native Compose screen on `sharedLogic` instead of the shared Compose UI in `sharedUI`.** Each platform gets native UI over shared logic, the same split as iOS. `sharedUI` is no longer used by either app.
+- **Manual dependency injection on both platforms.** The `Application` class (Android) and the `App` struct (iOS) build the graph from the shared factory. Koin, or Hilt with `@Provides` for shared types, would make sense once there are several features. For one screen, a framework adds setup without removing any complexity.
+- **Cleartext HTTP is allowed only for `10.0.2.2`.** The emulator reaches the Mac through that alias, and Android 9+ blocks cleartext by default with no `localhost` exemption, unlike iOS. A scoped network security config keeps every other host on HTTPS only.
+- **The Android ViewModel loads in `init`; the iOS view model loads from `.task`.** The Android ViewModel survives rotation, so loading in `init` means one fetch per screen. On iOS, the app owns the view model, and `.task` ties loading to the view's appearance.
+
 ## Before production (not doing this week)
 
 - Caching: none for now. If added, use Spring's `@Cacheable` or a thread-safe structure, and plan for stale data. A plain `mutableMapOf` in a singleton bean is not thread-safe.
