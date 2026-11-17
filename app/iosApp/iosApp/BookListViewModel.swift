@@ -11,7 +11,7 @@ import SharedLogic
 
 enum BookListState {
     case loading
-    case loaded([CoreBook])
+    case loaded([Book])
     case failed(message: String)
 }
 
@@ -32,7 +32,7 @@ final class BookListViewModel {
             let result = try await repository.list(cursor: nil, limit: nil)
 
             switch result {
-            case let success as BookResultSuccess<CoreBookPage>:
+            case let success as BookResultSuccess<BookPage>:
                 if let page = success.value {
                     state = .loaded(page.items)
                 } else {

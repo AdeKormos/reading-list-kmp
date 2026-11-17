@@ -12,7 +12,7 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.http.HttpStatusCode
 import kotlin.coroutines.cancellation.CancellationException
 
-class BookRepository(private val api: BookApi) {
+class BookRepository internal constructor(private val api: BookApi) {
 
     suspend fun list(cursor: Long? = null, limit: Int? = null): BookResult<BookPage> {
         return runCall {

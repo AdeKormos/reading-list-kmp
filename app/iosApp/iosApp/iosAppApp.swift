@@ -21,9 +21,7 @@ struct iosAppApp: App {
     }
     
     static func makeRepository() -> BookRepository {
-        let client = BookApiKt.createHttpClient()
-        let api = BookApi(client: client, baseUrl: "http://localhost:8080")
-        return BookRepository(api: api)
+        BookRepositoryFactoryKt.createBookRepository(baseUrl: "http://localhost:8080")
     }
     
 }

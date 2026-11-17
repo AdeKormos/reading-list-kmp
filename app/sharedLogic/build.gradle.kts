@@ -13,6 +13,10 @@ kotlin {
         iosTarget.binaries.framework {
             baseName = "SharedLogic"
             isStatic = true
+            // Export the shared models to Swift explicitly. Without this, Kotlin/Native only
+            // exports types reachable from sharedLogic's public API, so Book/BookPage (used
+            // only as generic arguments of BookResult) would be missing from the header.
+            export(project(":core"))
         }
     }
     android {

@@ -16,7 +16,7 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
 
-fun createHttpClient(): HttpClient = HttpClient {
+internal fun createHttpClient(): HttpClient = HttpClient {
     expectSuccess = true
     install(ContentNegotiation) {
         json(Json { ignoreUnknownKeys = true })
@@ -24,7 +24,7 @@ fun createHttpClient(): HttpClient = HttpClient {
 
 }
 
-class BookApi(private val client: HttpClient, private val baseUrl: String) {
+internal class BookApi(private val client: HttpClient, private val baseUrl: String) {
 
     suspend fun list(cursor: Long? = null, limit: Int? = null): BookPage {
         val response = client.get("$baseUrl/books") {
