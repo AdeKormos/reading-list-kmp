@@ -47,8 +47,6 @@ For 404 the same shape is used, e.g. `{ "error": "not_found" }`; unreadable requ
   - The iOS simulator uses `http://localhost:8080`. No App Transport Security exception is needed, because iOS exempts `localhost`; a physical device would need one.
   - Before production, the base URL would come from build configuration and use HTTPS.
 
-The reasoning behind each choice is in the [decision log](docs/decision-log.md).
-
 ## Build, run and test
 
 Start the server first; both apps load the book list from it.
